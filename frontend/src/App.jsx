@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import useAuthStore from './context/authStore';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Login } from './pages/Login';
+import Landing from './pages/Landing';
 
 import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
@@ -92,7 +93,7 @@ function App() {
           }
         />
         
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Landing />} />
       </Routes>
     </Router>
   );

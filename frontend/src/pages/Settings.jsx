@@ -5,10 +5,10 @@ import { Navbar, Sidebar } from '../components/Layout';
 
 export const Settings = () => {
   return (
-    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
       <Sidebar activeNav="/settings" />
-      
+
       <main className="flex-1 p-4 md:ml-72 md:p-6 lg:p-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -24,7 +24,7 @@ export const Settings = () => {
           {/* Account Settings */}
           <Card className="mb-6">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Account Settings</h2>
-            
+
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">API Configuration</h3>
@@ -57,7 +57,7 @@ export const Settings = () => {
           {/* About */}
           <Card>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">About</h2>
-            
+
             <div className="space-y-4">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Inventra AI </h3>

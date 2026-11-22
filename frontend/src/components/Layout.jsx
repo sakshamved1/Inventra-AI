@@ -39,7 +39,7 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 border-b border-gray-200/80 bg-white/95 backdrop-blur-xl dark:border-gray-700/80 dark:bg-gray-900/95">
+    <header className="sticky top-0 z-50 border-b border-gray-200/80 bg-white/95 backdrop-blur-xl dark:border-gray-700/80 dark:bg-gray-900/95">
       <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
@@ -80,7 +80,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-gray-200 bg-white/95 px-4 py-4 shadow-lg dark:border-gray-700 dark:bg-gray-900/95 md:hidden"
+            className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-gray-200 bg-white/95 px-4 py-4 shadow-xl dark:border-gray-700 dark:bg-gray-900/95 md:hidden"
           >
             <div className="space-y-1">
               {navItems.map((item) => {
@@ -130,7 +130,7 @@ export const Sidebar = ({ activeNav }) => {
   const navItems = getNavItems(user?.role);
 
   return (
-    <aside className="fixed left-0 top-16 z-30 hidden h-[calc(100vh-4rem)] w-72 overflow-y-auto  bg-white/90 backdrop-blur-xl dark:border-gray-700/80 dark:bg-gray-800/90 md:block">
+    <aside className="fixed left-0 top-14 z-40 hidden h-[calc(100vh-3.5rem)] w-72 overflow-y-auto border-r border-gray-200/80 bg-white/90 backdrop-blur-xl dark:border-gray-700/80 dark:bg-gray-800/90 md:block">
       <div className="p-6">
         <div className="mb-6 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 p-4 text-white shadow-lg">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] opacity-90">Operations</p>

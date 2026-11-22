@@ -38,7 +38,7 @@ export const Inventory = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
       <Sidebar activeNav="/inventory" />
       
