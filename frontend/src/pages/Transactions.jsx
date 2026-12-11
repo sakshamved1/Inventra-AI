@@ -75,7 +75,7 @@ export const Transactions = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex min-h-screen flex-col bg-[#F6F4EF] text-[#252824]">
       <Navbar />
       <Sidebar activeNav="/transactions" />
       
@@ -88,8 +88,9 @@ export const Transactions = () => {
           {/* Header */}
           <div className="mb-8 flex items-center justify-between flex-col sm:flex-row gap-4">
             <div>
-              <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Transactions</h1>
-              <p className="text-gray-600 dark:text-gray-400">Track your stock movements</p>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8D7446]">MOVEMENT LOG</p>
+              <h1 className="font-headline text-2xl font-semibold tracking-tight text-[#252824] sm:text-3xl lg:text-4xl">Transactions</h1>
+              <p className="mt-1 text-sm text-[#686D64] sm:text-base">Track stock entering and leaving your workspace.</p>
             </div>
             <Button onClick={() => setShowModal(true)} className="flex items-center space-x-2">
               <Plus size={20} />
@@ -101,29 +102,29 @@ export const Transactions = () => {
           <Card>
             {transactions.length === 0 ? (
               <div className="text-center py-12">
-                <p className="text-gray-500 dark:text-gray-400">No transactions yet</p>
+                <p className="text-sm text-[#73786F]">No transactions yet</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-100 dark:bg-gray-700">
+                  <thead className="bg-[#EFEEE8]">
                     <tr>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Product</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Type</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Quantity</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Reason</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Date</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Product</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Type</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Quantity</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Reason</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                  <tbody className="divide-y divide-[#EAE7DF]">
                     {transactions.map((tx) => (
                       <motion.tr
                         key={tx._id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="hover:bg-gray-50 dark:hover:bg-gray-700"
+                        className="transition-colors hover:bg-[#F6F4EF]"
                       >
-                        <td className="px-4 py-3 text-sm text-gray-900 dark:text-white font-medium">
+                        <td className="px-4 py-3 text-sm font-medium text-[#30352F]">
                           {tx.productId?.name}
                         </td>
                         <td className="px-4 py-3">
@@ -131,9 +132,9 @@ export const Transactions = () => {
                             {tx.type === 'IN' ? 'Stock In' : 'Stock Out'}
                           </Badge>
                         </td>
-                        <td className="px-4 py-3 text-sm text-gray-900 dark:text-white">{tx.quantity}</td>
-                        <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{tx.reason}</td>
-                        <td className="px-4 py-3 text-sm text-gray-500">
+                        <td className="px-4 py-3 text-sm text-[#30352F]">{tx.quantity}</td>
+                        <td className="px-4 py-3 text-sm text-[#73786F]">{tx.reason}</td>
+                        <td className="px-4 py-3 text-sm text-[#73786F]">
                           {new Date(tx.createdAt).toLocaleDateString()}
                         </td>
                       </motion.tr>
@@ -196,7 +197,7 @@ export const Transactions = () => {
           />
 
           {errors.submit && (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg">
+            <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
               {errors.submit}
             </div>
           )}

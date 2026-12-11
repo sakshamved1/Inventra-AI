@@ -137,7 +137,7 @@ export const Products = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex min-h-screen flex-col bg-[#F6F4EF] text-[#252824]">
       <Navbar />
       <Sidebar activeNav="/products" />
       
@@ -150,8 +150,9 @@ export const Products = () => {
           {/* Header */}
           <div className="mb-8 flex items-center justify-between flex-col sm:flex-row gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl lg:text-4xl">Products</h1>
-              <p className="text-sm text-gray-600 dark:text-gray-400 sm:text-base">Manage your product catalog</p>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8D7446]">CATALOG</p>
+              <h1 className="font-headline text-2xl font-semibold tracking-tight text-[#252824] sm:text-3xl lg:text-4xl">Products</h1>
+              <p className="mt-1 text-sm text-[#686D64] sm:text-base">Manage your product catalog.</p>
             </div>
             {(user?.role === 'admin' || user?.permissions?.add) && (
               <Button onClick={handleAddNew} className="flex items-center space-x-2">
@@ -165,19 +166,19 @@ export const Products = () => {
           <Card className="mb-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="flex items-center space-x-2">
-                <Search size={20} className="text-gray-400" />
+                <Search size={20} className="text-[#8D7446]" />
                 <input
                   type="text"
                   placeholder="Search products..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                  className="min-w-0 flex-1 rounded-lg border border-[#D9D6CC] bg-[#FBFAF7] px-4 py-2.5 text-[#252824] placeholder:text-[#969990] focus:outline-none focus:ring-2 focus:ring-[#A88B52]"
                 />
               </div>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                className="w-full rounded-lg border border-[#D9D6CC] bg-[#FBFAF7] px-4 py-2.5 text-[#252824] focus:outline-none focus:ring-2 focus:ring-[#A88B52]"
               >
                 <option value="">All Categories</option>
                 {categories.map(cat => (
@@ -191,39 +192,39 @@ export const Products = () => {
           <Card>
             {filteredProducts.length === 0 ? (
               <div className="text-center py-12">
-                <p className="text-gray-500 dark:text-gray-400">No products found</p>
+                <p className="text-sm text-[#73786F]">No products found</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-100 dark:bg-gray-700">
+                  <thead className="bg-[#EFEEE8]">
                     <tr>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Name</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">SKU</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Category</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Qty</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Price</th>
-                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white">Actions</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Name</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">SKU</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Category</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Qty</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Price</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#62675F]">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                  <tbody className="divide-y divide-[#EAE7DF]">
                     {filteredProducts.map((product) => (
                       <motion.tr
                         key={product._id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="hover:bg-gray-50 dark:hover:bg-gray-700"
+                        className="transition-colors hover:bg-[#F6F4EF]"
                       >
-                        <td className="px-4 py-3 text-sm text-gray-900 dark:text-white font-medium">{product.name}</td>
-                        <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{product.sku}</td>
+                        <td className="px-4 py-3 text-sm font-medium text-[#30352F]">{product.name}</td>
+                        <td className="px-4 py-3 text-sm text-[#73786F]">{product.sku}</td>
                         <td className="px-4 py-3"><Badge>{product.category}</Badge></td>
-                        <td className="px-4 py-3 text-sm text-gray-900 dark:text-white">{product.quantity}</td>
-                        <td className="px-4 py-3 text-sm text-gray-900 dark:text-white">₹{product.price.toFixed(2)}</td>
+                        <td className="px-4 py-3 text-sm text-[#30352F]">{product.quantity}</td>
+                        <td className="px-4 py-3 text-sm text-[#30352F]">₹{product.price.toFixed(2)}</td>
                         <td className="px-4 py-3 flex space-x-2">
                           {(user?.role === 'admin' || user?.permissions?.edit) && (
                             <button
                               onClick={() => handleEdit(product)}
-                              className="text-blue-600 hover:text-blue-700"
+                              className="text-[#8D7446] transition-colors hover:text-[#5D4C2B]"
                             >
                               <Edit2 size={18} />
                             </button>
@@ -231,7 +232,7 @@ export const Products = () => {
                           {(user?.role === 'admin' || user?.permissions?.delete) && (
                             <button
                               onClick={() => handleDelete(product._id)}
-                              className="text-red-600 hover:text-red-700"
+                              className="text-red-600 transition-colors hover:text-red-700"
                             >
                               <Trash2 size={18} />
                             </button>

@@ -5,7 +5,7 @@ import { Navbar, Sidebar } from '../components/Layout';
 
 export const Settings = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex min-h-screen flex-col bg-[#F6F4EF] text-[#252824]">
       <Navbar />
       <Sidebar activeNav="/settings" />
 
@@ -17,37 +17,38 @@ export const Settings = () => {
         >
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl lg:text-4xl">Settings</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400 sm:text-base">Manage your account and preferences</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8D7446]">WORKSPACE</p>
+            <h1 className="font-headline text-2xl font-semibold tracking-tight text-[#252824] sm:text-3xl lg:text-4xl">Settings</h1>
+            <p className="mt-1 text-sm text-[#686D64] sm:text-base">Workspace details and product information.</p>
           </div>
 
           {/* Account Settings */}
           <Card className="mb-6">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Account Settings</h2>
+            <h2 className="mb-6 font-headline text-xl font-semibold text-[#30352F]">Workspace information</h2>
 
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">API Configuration</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                <h3 className="mb-4 text-base font-semibold text-[#30352F]">API configuration</h3>
+                <p className="mb-4 text-sm leading-6 text-[#73786F]">
                   Configure your Gemini API key for AI Assistant features. Keep your API key secure and never share it publicly.
                 </p>
-                <div className="bg-blue-50 dark:bg-blue-900 dark:bg-opacity-20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-                  <p className="text-sm text-blue-800 dark:text-blue-200">
-                    💡 To get your API key, visit <a href="https://makersuite.google.com" target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">Google AI Studio</a>
+                <div className="rounded-xl border border-[#E1D9C6] bg-[#F3EFE5] p-4">
+                  <p className="text-sm leading-6 text-[#665B43]">
+                    To get your API key, visit <a href="https://makersuite.google.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#806A3F] underline-offset-4 hover:underline">Google AI Studio</a>.
                   </p>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Database Information</h3>
+                <h3 className="mb-4 text-base font-semibold text-[#30352F]">Database information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Database</p>
-                    <p className="font-semibold text-gray-900 dark:text-white">MongoDB</p>
+                  <div className="rounded-xl border border-[#E6E3DB] bg-[#F6F4EF] p-4">
+                    <p className="text-xs font-medium uppercase tracking-wide text-[#858A81]">Database</p>
+                    <p className="mt-1 font-semibold text-[#30352F]">MongoDB</p>
                   </div>
-                  <div className="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Collections</p>
-                    <p className="font-semibold text-gray-900 dark:text-white">Users, Products, Transactions</p>
+                  <div className="rounded-xl border border-[#E6E3DB] bg-[#F6F4EF] p-4">
+                    <p className="text-xs font-medium uppercase tracking-wide text-[#858A81]">Collections</p>
+                    <p className="mt-1 font-semibold text-[#30352F]">Users, Products, Transactions</p>
                   </div>
                 </div>
               </div>
@@ -56,27 +57,27 @@ export const Settings = () => {
 
           {/* About */}
           <Card>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">About</h2>
+            <h2 className="mb-6 font-headline text-xl font-semibold text-[#30352F]">About Inventra</h2>
 
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Inventra AI </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                <h3 className="mb-2 text-base font-semibold text-[#30352F]">Inventra AI</h3>
+                <p className="mb-4 text-sm leading-6 text-[#73786F]">
                   A modern, production-ready inventory management system built with MERN stack and AI-powered insights.
                 </p>
               </div>
 
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Version</h3>
-                <p className="text-gray-600 dark:text-gray-400">1.0.0</p>
+                <h3 className="mb-2 font-semibold text-[#30352F]">Version</h3>
+                <p className="text-sm text-[#73786F]">1.0.0</p>
               </div>
 
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Technology Stack</h3>
+                <h3 className="mb-2 font-semibold text-[#30352F]">Technology stack</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Frontend</p>
-                    <ul className="text-sm text-gray-900 dark:text-gray-300 space-y-1">
+                    <p className="text-sm text-[#73786F]">Frontend</p>
+                    <ul className="space-y-1 text-sm text-[#30352F]">
                       <li>• React 18</li>
                       <li>• Vite</li>
                       <li>• Tailwind CSS</li>
@@ -84,8 +85,8 @@ export const Settings = () => {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Backend</p>
-                    <ul className="text-sm text-gray-900 dark:text-gray-300 space-y-1">
+                    <p className="text-sm text-[#73786F]">Backend</p>
+                    <ul className="space-y-1 text-sm text-[#30352F]">
                       <li>• Node.js</li>
                       <li>• Express.js</li>
                       <li>• MongoDB</li>

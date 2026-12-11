@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, LogOut, LayoutDashboard, Boxes, PackageOpen, ArrowLeftRight, Sparkles, Settings, ShieldCheck, ChevronRight } from 'lucide-react';
 import useAuthStore from '../context/authStore';
+import BrandMark from './BrandMark';
 
 const getNavItems = (role) => {
   const items = [
@@ -39,33 +40,32 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200/80 bg-white/95 backdrop-blur-xl dark:border-gray-700/80 dark:bg-gray-900/95">
-      <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-[#E6E3DB] bg-[#FBFAF7]/95 backdrop-blur-xl">
+      <div className="mx-3 flex min-h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-700 shadow-sm transition hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700 md:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2DED4] bg-[#FBFAF7] text-[#51574F] transition hover:bg-[#EFEEE8] md:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <Link to="/dashboard" className="flex min-w-0 items-center gap-2 overflow-hidden">
-            <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-lg sm:flex">
-              <span className="text-lg text-white">📦</span>
-            </div>
-            <span className="hidden text-base font-semibold text-gray-900 dark:text-white sm:inline-block sm:text-xl">Inventra AI</span>
+          <Link to="/" className="flex min-w-0 items-center gap-2 overflow-hidden">
+            <BrandMark className="h-9 w-9" />
+            <span className="font-headline text-base font-semibold tracking-tight text-[#252824] sm:text-xl">
+              Inventra <span className="text-[#8D7446]">AI</span>
+            </span>
           </Link>
         </div>
 
         {user && (
           <div className="hidden items-center gap-4 md:flex">
-            {/* <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{user.name}</span> */}
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 rounded-full border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-red-50 hover:text-red-600 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-red-950/40"
+              className="flex items-center gap-2 rounded-full border border-[#E2DED4] bg-[#FBFAF7] px-3 py-2 text-sm font-medium text-[#51574F] transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
             >
               <LogOut size={18} />
               <span>Logout</span>
@@ -80,7 +80,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-gray-200 bg-white/95 px-4 py-4 shadow-xl dark:border-gray-700 dark:bg-gray-900/95 md:hidden"
+            className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-t border-[#E6E3DB] bg-[#FBFAF7]/95 px-4 py-4 shadow-xl md:hidden"
           >
             <div className="space-y-1">
               {navItems.map((item) => {
@@ -93,12 +93,12 @@ export const Navbar = () => {
                     to={item.href}
                     className={`flex items-center justify-between rounded-2xl px-3 py-3 text-sm font-medium transition ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-md'
-                        : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                        ? 'bg-[#EAE7DC] text-[#292F2A] shadow-sm'
+                        : 'text-[#62675F] hover:bg-[#F1F0EA] hover:text-[#252824]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`rounded-xl p-2 ${isActive ? 'bg-white/20' : 'bg-gray-100 dark:bg-gray-700'}`}>
+                      <div className={`rounded-xl p-2 ${isActive ? 'bg-[#DCD6C5] text-[#806A3F]' : 'bg-[#F1F0EA]'}`}>
                         <Icon size={18} />
                       </div>
                       <span>{item.label}</span>
@@ -109,10 +109,10 @@ export const Navbar = () => {
               })}
             </div>
 
-            <div className="mt-3 border-t border-gray-200 pt-3 dark:border-gray-700">
+            <div className="mt-3 border-t border-[#E6E3DB] pt-3">
               <button
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-2xl px-3 py-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950/40"
+                className="flex w-full items-center gap-2 rounded-2xl px-3 py-3 text-left text-sm font-medium text-red-700 transition hover:bg-red-50"
               >
                 <LogOut size={18} />
                 <span>Logout</span>
@@ -130,14 +130,11 @@ export const Sidebar = ({ activeNav }) => {
   const navItems = getNavItems(user?.role);
 
   return (
-    <aside className="fixed left-0 top-14 z-40 hidden h-[calc(100vh-3.5rem)] w-72 overflow-y-auto border-r border-gray-200/80 bg-white/90 backdrop-blur-xl dark:border-gray-700/80 dark:bg-gray-800/90 md:block">
+    <aside className="fixed left-0 top-14 z-40 hidden h-[calc(100vh-3.5rem)] w-72 overflow-y-auto border-r border-[#E6E3DB] bg-[#F6F4EF]/95 backdrop-blur-xl md:block">
       <div className="p-6">
-        <div className="mb-6 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 p-4 text-white shadow-lg">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] opacity-90">Operations</p>
-          <p className="mt-1 text-lg font-semibold">Inventra AI Control Center</p>
-        </div>
+      
 
-        <div className="mb-3 px-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-400 dark:text-gray-500">
+        <div className="mb-3 px-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#969990]">
           Main Menu
         </div>
 
@@ -152,12 +149,12 @@ export const Sidebar = ({ activeNav }) => {
                 to={item.href}
                 className={`group flex items-center justify-between rounded-2xl px-3 py-3 transition-all ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                    ? 'border-l-2 border-[#A88B52] bg-[#EAE7DC] text-[#292F2A]'
+                    : 'border-l-2 border-transparent text-[#62675F] hover:bg-[#F1F0EA] hover:text-[#252824]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`rounded-xl p-2 ${isActive ? 'bg-white/20' : 'bg-gray-100 dark:bg-gray-700'}`}>
+                  <div className={`rounded-xl p-2 ${isActive ? 'bg-[#DCD6C5] text-[#806A3F]' : 'bg-[#F1F0EA]'}`}>
                     <Icon size={18} />
                   </div>
                   <span className="font-medium">{item.label}</span>

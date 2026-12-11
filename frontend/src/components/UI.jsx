@@ -1,13 +1,13 @@
 import React from 'react';
 
 export const Button = ({ children, variant = 'primary', size = 'md', className = '', ...props }) => {
-  const baseStyles = 'font-semibold rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2';
+  const baseStyles = 'font-semibold rounded-xl transition-all duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:active:scale-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#F6F4EF]';
   
   const variants = {
-    primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
-    secondary: 'bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-400',
+    primary: 'bg-[#202622] text-[#F6F4EF] shadow-[0_4px_12px_rgba(32,38,34,0.1)] hover:bg-[#343D36] hover:shadow-[0_9px_22px_rgba(32,38,34,0.16)] focus:ring-[#A88B52]',
+    secondary: 'bg-[#EAE7DC] text-[#41463F] hover:bg-[#E1DDCF] focus:ring-[#A88B52]',
     danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-    outline: 'border-2 border-blue-600 text-blue-600 hover:bg-blue-50',
+    outline: 'border border-[#B79A62] text-[#806A3F] hover:bg-[#F3EFE5] focus:ring-[#A88B52]',
   };
 
   const sizes = {
@@ -28,24 +28,28 @@ export const Button = ({ children, variant = 'primary', size = 'md', className =
 
 export const Card = ({ children, className = '' }) => {
   return (
-    <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 backdrop-blur-sm bg-opacity-95 ${className}`}>
+    <div className={`rounded-2xl border border-[#E6E3DB] bg-[#FBFAF7] p-6 shadow-[0_8px_24px_rgba(37,40,36,0.045)] ${className}`}>
       {children}
     </div>
   );
 };
 
-export const Input = ({ label, error, ...props }) => {
+export const Input = ({ label, error, labelClassName = '', className = '', ...props }) => {
   return (
     <div className="mb-4">
       {label && (
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label
+          htmlFor={props.id || props.name}
+          className={`mb-2 block text-sm font-medium text-[#51574F] ${labelClassName}`}
+        >
           {label}
         </label>
       )}
       <input
-        className={`w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white transition-all ${
-          error ? 'border-red-500' : 'border-gray-300'
-        }`}
+        id={props.id || props.name}
+        className={`w-full rounded-lg border bg-[#FBFAF7] px-4 py-2.5 text-[#252824] transition-all placeholder:text-[#969990] focus:outline-none focus:ring-2 focus:ring-[#A88B52] ${
+          error ? 'border-red-500' : 'border-[#D9D6CC]'
+        } ${className}`}
         {...props}
       />
       {error && (
@@ -55,18 +59,22 @@ export const Input = ({ label, error, ...props }) => {
   );
 };
 
-export const Select = ({ label, options, error, ...props }) => {
+export const Select = ({ label, options, error, labelClassName = '', className = '', ...props }) => {
   return (
     <div className="mb-4">
       {label && (
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label
+          htmlFor={props.id || props.name}
+          className={`mb-2 block text-sm font-medium text-[#51574F] ${labelClassName}`}
+        >
           {label}
         </label>
       )}
       <select
-        className={`w-full px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white transition-all ${
-          error ? 'border-red-500' : 'border-gray-300'
-        }`}
+        id={props.id || props.name}
+        className={`w-full rounded-lg border bg-[#FBFAF7] px-4 py-2.5 text-[#252824] transition-all focus:outline-none focus:ring-2 focus:ring-[#A88B52] ${
+          error ? 'border-red-500' : 'border-[#D9D6CC]'
+        } ${className}`}
         {...props}
       >
         {options.map((option) => (
@@ -84,18 +92,18 @@ export const Select = ({ label, options, error, ...props }) => {
 
 export const Loading = () => {
   return (
-    <div className="flex items-center justify-center">
-      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+    <div className="flex min-h-screen items-center justify-center bg-[#F6F4EF]">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#E2DED4] border-b-[#A88B52]"></div>
     </div>
   );
 };
 
 export const Badge = ({ children, variant = 'default' }) => {
   const variants = {
-    default: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-    success: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-    warning: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-    danger: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+    default: 'bg-[#EFEEE8] text-[#62675F]',
+    success: 'bg-[#E8EEE6] text-[#52664F]',
+    warning: 'bg-[#F3EDE1] text-[#8D7446]',
+    danger: 'bg-red-50 text-red-700',
   };
 
   return (

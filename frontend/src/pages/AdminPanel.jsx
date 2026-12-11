@@ -137,7 +137,7 @@ export const AdminPanel = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="flex min-h-screen items-center justify-center bg-[#F6F4EF]">
         <Loading />
       </div>
     );
@@ -145,21 +145,21 @@ export const AdminPanel = () => {
 
   if (user?.role !== 'admin') {
     return (
-      <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div className="flex min-h-screen flex-col bg-[#F6F4EF] text-[#252824]">
         <Navbar />
         <div className="flex flex-1 items-center justify-center p-6">
-          <Card className="max-w-md w-full text-center p-8 border border-gray-200/80 dark:border-gray-700/80">
+          <Card className="w-full max-w-md border border-[#E6E3DB] p-8 text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-950/50 dark:text-red-400">
               <Shield size={32} />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Access Restricted</h2>
-            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            <h2 className="font-headline text-2xl font-semibold text-[#252824]">Access restricted</h2>
+            <p className="mt-2 text-sm text-[#686D64]">
               You need administrative credentials to view and manage user permissions.
             </p>
             <div className="mt-6">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-700 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#202622] px-5 py-2.5 text-sm font-semibold text-[#F6F4EF] transition hover:bg-[#343D36]"
               >
                 <span>Return to Dashboard</span>
                 <ArrowRight size={16} />
@@ -172,7 +172,7 @@ export const AdminPanel = () => {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans">
+    <div className="flex min-h-screen flex-col bg-[#F6F4EF] font-body text-[#252824]">
       <Navbar />
       <Sidebar activeNav="/admin" />
 
@@ -184,17 +184,17 @@ export const AdminPanel = () => {
           className="mx-auto max-w-7xl"
         >
           {/* Header Banner */}
-          <div className="mb-8 rounded-3xl border border-gray-200/80 bg-white/80 p-5 shadow-sm backdrop-blur sm:p-7 dark:border-gray-700/80 dark:bg-gray-800/70">
+          <div className="mb-8 rounded-3xl border border-[#E6E3DB] bg-[#FBFAF7] p-5 shadow-[0_8px_24px_rgba(37,40,36,0.04)] sm:p-7">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8D7446]">
                   <ShieldCheck size={18} />
                   <span>Access Governance &amp; RBAC</span>
                 </div>
-                <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl lg:text-4xl">
+                <h1 className="font-headline text-2xl font-semibold tracking-tight text-[#252824] sm:text-3xl lg:text-4xl">
                   Admin Panel
                 </h1>
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400 sm:text-base">
+                <p className="mt-1 text-sm text-[#686D64] sm:text-base">
                   Manage team authorization, approve account requests, and configure granular resource permissions.
                 </p>
               </div>
@@ -204,9 +204,9 @@ export const AdminPanel = () => {
                   type="button"
                   onClick={() => fetchUsers(true)}
                   disabled={refreshing}
-                  className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E2DED4] bg-[#FBFAF7] px-4 py-2.5 text-sm font-medium text-[#51574F] transition hover:bg-[#EFEEE8]"
                 >
-                  <RefreshCw size={16} className={refreshing ? 'animate-spin text-blue-600' : ''} />
+                  <RefreshCw size={16} className={refreshing ? 'animate-spin text-[#8D7446]' : 'text-[#73786F]'} />
                   <span>{refreshing ? 'Refreshing...' : 'Sync Directory'}</span>
                 </button>
               </div>
@@ -216,74 +216,74 @@ export const AdminPanel = () => {
           {/* Quick Metrics Ribbon */}
           <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* Card 1: Total Users */}
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-700/80 dark:bg-gray-800">
+            <div className="rounded-2xl border border-[#E6E3DB] bg-[#FBFAF7] p-5 shadow-[0_8px_24px_rgba(37,40,36,0.04)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#73786F]">
                   Total Accounts
                 </span>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFEEE8] text-[#8D7446]">
                   <Users size={20} />
                 </div>
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
+                <span className="font-headline text-3xl font-semibold tracking-tight text-[#252824]">
                   {stats.total}
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">registered</span>
+                <span className="text-xs text-[#858A81]">registered</span>
               </div>
             </div>
 
             {/* Card 2: Pending Approvals */}
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-700/80 dark:bg-gray-800">
+            <div className="rounded-2xl border border-[#E6E3DB] bg-[#FBFAF7] p-5 shadow-[0_8px_24px_rgba(37,40,36,0.04)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#73786F]">
                   Pending Review
                 </span>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3EFE5] text-[#8D7446]">
                   <Clock size={20} />
                 </div>
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight text-amber-600 dark:text-amber-400">
+                <span className="font-headline text-3xl font-semibold tracking-tight text-[#8D7446]">
                   {stats.pending}
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">requires action</span>
+                <span className="text-xs text-[#858A81]">requires action</span>
               </div>
             </div>
 
             {/* Card 3: Approved Users */}
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-700/80 dark:bg-gray-800">
+            <div className="rounded-2xl border border-[#E6E3DB] bg-[#FBFAF7] p-5 shadow-[0_8px_24px_rgba(37,40,36,0.04)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#73786F]">
                   Active Access
                 </span>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8EEE6] text-[#52664F]">
                   <CheckCircle2 size={20} />
                 </div>
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+                <span className="font-headline text-3xl font-semibold tracking-tight text-[#52664F]">
                   {stats.approved}
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">verified</span>
+                <span className="text-xs text-[#858A81]">verified</span>
               </div>
             </div>
 
             {/* Card 4: Admins */}
-            <div className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-700/80 dark:bg-gray-800">
+            <div className="rounded-2xl border border-[#E6E3DB] bg-[#FBFAF7] p-5 shadow-[0_8px_24px_rgba(37,40,36,0.04)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#73786F]">
                   Superusers
                 </span>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3EFE5] text-[#8D7446]">
                   <ShieldCheck size={20} />
                 </div>
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="text-3xl font-bold tracking-tight text-purple-600 dark:text-purple-400">
+                <span className="font-headline text-3xl font-semibold tracking-tight text-[#8D7446]">
                   {stats.admins}
                 </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">administrators</span>
+                <span className="text-xs text-[#858A81]">administrators</span>
               </div>
             </div>
           </div>
@@ -291,7 +291,7 @@ export const AdminPanel = () => {
           {/* Search & Filter Toolbar */}
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-gray-100 p-1.5 dark:bg-gray-800">
+            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[#EFEEE8] p-1.5">
               {[
                 { id: 'all', label: 'All Users', count: stats.total },
                 { id: 'pending', label: 'Pending', count: stats.pending },
@@ -303,16 +303,16 @@ export const AdminPanel = () => {
                   onClick={() => setFilterTab(tab.id)}
                   className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                     filterTab === tab.id
-                      ? 'bg-white text-blue-600 shadow-sm dark:bg-gray-700 dark:text-white'
-                      : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+                      ? 'bg-[#FBFAF7] text-[#806A3F] shadow-sm'
+                      : 'text-[#73786F] hover:text-[#252824]'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                       filterTab === tab.id
-                        ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-200'
-                        : 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
+                        ? 'bg-[#F3EFE5] text-[#806A3F]'
+                        : 'bg-[#E8E6DE] text-[#62675F]'
                     }`}
                   >
                     {tab.count}
@@ -325,29 +325,29 @@ export const AdminPanel = () => {
             <div className="relative w-full sm:w-72">
               <Search
                 size={18}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#969990]"
               />
               <input
                 type="text"
                 placeholder="Search user or email..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-2xl border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder-gray-500"
+                className="w-full rounded-xl border border-[#D9D6CC] bg-[#FBFAF7] py-2.5 pl-10 pr-4 text-sm text-[#252824] placeholder-[#969990] transition focus:border-[#A88B52] focus:outline-none focus:ring-2 focus:ring-[#A88B52]/20"
               />
             </div>
           </div>
 
           {/* User Directory Table Card */}
-          <Card className="overflow-hidden border border-gray-200/80 p-0 shadow-sm dark:border-gray-700/80">
+          <Card className="overflow-hidden border border-[#E6E3DB] p-0 shadow-sm">
             {filteredUsers.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFEEE8] text-[#8D7446]">
                   <Users size={28} />
                 </div>
-                <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+                <h3 className="text-base font-semibold text-[#30352F]">
                   No accounts found
                 </h3>
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400 max-w-sm">
+                <p className="mt-1 max-w-sm text-sm text-[#73786F]">
                   {searchQuery
                     ? `No matching accounts for "${searchQuery}". Try adjusting your keywords or clearing the search.`
                     : 'There are currently no users in this view category.'}
@@ -355,7 +355,7 @@ export const AdminPanel = () => {
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="mt-4 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                    className="mt-4 text-sm font-semibold text-[#806A3F] underline-offset-4 hover:underline"
                   >
                     Clear search query
                   </button>
@@ -365,7 +365,7 @@ export const AdminPanel = () => {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-gray-200 bg-gray-50/80 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:border-gray-700/80 dark:bg-gray-800/80 dark:text-gray-400">
+                    <tr className="border-b border-[#E6E3DB] bg-[#EFEEE8] text-[10px] font-semibold uppercase tracking-wider text-[#73786F]">
                       <th className="px-6 py-4">User Details</th>
                       <th className="px-6 py-4">System Role</th>
                       <th className="px-6 py-4">Account Status</th>
@@ -373,7 +373,7 @@ export const AdminPanel = () => {
                       <th className="px-6 py-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 dark:divide-gray-700/60">
+                  <tbody className="divide-y divide-[#EEECE5]">
                     {filteredUsers.map((entry) => {
                       const isSelf = entry._id === user?._id;
                       const isAdmin = entry.role === 'admin';
@@ -381,7 +381,7 @@ export const AdminPanel = () => {
                       return (
                         <tr
                           key={entry._id}
-                          className="group transition-colors hover:bg-gray-50/60 dark:hover:bg-gray-800/40"
+                          className="group transition-colors hover:bg-[#F6F4EF]"
                         >
                           {/* User Avatar + Name + Email */}
                           <td className="px-6 py-4">
@@ -389,24 +389,24 @@ export const AdminPanel = () => {
                               <div
                                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-bold text-sm shadow-sm ${
                                   isAdmin
-                                    ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white'
-                                    : 'bg-gradient-to-br from-blue-600 to-cyan-500 text-white'
+                                    ? 'bg-[#202622] text-[#D0B477]'
+                                    : 'bg-[#EAE7DC] text-[#806A3F]'
                                 }`}
                               >
                                 {getInitials(entry.name)}
                               </div>
                               <div className="flex flex-col min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-semibold text-sm text-gray-900 dark:text-white truncate">
+                                  <span className="truncate text-sm font-semibold text-[#30352F]">
                                     {entry.name}
                                   </span>
                                   {isSelf && (
-                                    <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-600 dark:bg-blue-900/50 dark:text-blue-300">
+                                    <span className="rounded-md bg-[#F3EFE5] px-1.5 py-0.5 text-[10px] font-bold text-[#806A3F]">
                                       You
                                     </span>
                                   )}
                                 </div>
-                                <span className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                                <span className="truncate text-xs text-[#73786F]">
                                   {entry.email}
                                 </span>
                               </div>
@@ -416,12 +416,12 @@ export const AdminPanel = () => {
                           {/* Role */}
                           <td className="px-6 py-4">
                             {isAdmin ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-2.5 py-1 text-xs font-semibold text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EFE5] px-2.5 py-1 text-xs font-semibold text-[#806A3F]">
                                 <ShieldCheck size={14} />
                                 Administrator
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFEEE8] px-2.5 py-1 text-xs font-medium text-[#62675F]">
                                 Team Member
                               </span>
                             )}
@@ -430,13 +430,13 @@ export const AdminPanel = () => {
                           {/* Approval Status */}
                           <td className="px-6 py-4">
                             {entry.isApproved ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8EEE6] px-3 py-1 text-xs font-semibold text-[#52664F]">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#71816F]" />
                                 Approved
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
-                                <span className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse" />
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EFE5] px-3 py-1 text-xs font-semibold text-[#8D7446]">
+                                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B79A62]" />
                                 Pending Review
                               </span>
                             )}
@@ -457,8 +457,8 @@ export const AdminPanel = () => {
                                     title={`Click to ${isGranted ? 'revoke' : 'grant'} ${label} permission`}
                                     className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                                       isGranted
-                                        ? 'bg-blue-600 text-white shadow-sm hover:bg-blue-700'
-                                        : 'bg-gray-100 text-gray-500 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600'
+                                        ? 'bg-[#202622] text-[#F6F4EF] shadow-sm hover:bg-[#343D36]'
+                                        : 'bg-[#EFEEE8] text-[#73786F] hover:bg-[#E5E2D9]'
                                     }`}
                                   >
                                     {isUpdating ? (
@@ -480,7 +480,7 @@ export const AdminPanel = () => {
                                 type="button"
                                 onClick={() => approveUser(entry)}
                                 disabled={updatingId === `${entry._id}-approve`}
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition"
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#71816F] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#5F705D] motion-safe:active:scale-95"
                               >
                                 {updatingId === `${entry._id}-approve` ? (
                                   <RefreshCw size={14} className="animate-spin" />
@@ -490,7 +490,7 @@ export const AdminPanel = () => {
                                 <span>Approve</span>
                               </button>
                             ) : (
-                              <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
+                              <span className="text-xs font-medium text-[#969990]">
                                 Fully Active
                               </span>
                             )}
